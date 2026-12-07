@@ -12,12 +12,16 @@
 <meta property="og:title" content="온율기술 | 공장·빌딩·물류센터 냉난방·공조·기계설비 전문 시공">
 <meta property="og:description" content="운영을 멈추지 않고 시공하는 기계설비 전문기업. 무료 현장진단을 신청하세요.">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!-- 도면 표기용 IBM Plex Mono(SIL OFL 1.1)는 사이트에 직접 두고 미리 받아, 늦게 뜨거나 기본 글꼴로 바뀌어 보이지 않게 합니다 -->
+<link rel="preload" href="fonts/ibm-plex-mono-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* 글꼴이 오기 전 잠깐 쓰는 대체 글꼴: 글자 폭(0.6em)과 높이를 Plex Mono에 맞춰 바뀔 때 흔들림이 없게 */
+@font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("CourierNewPSMT"),local("Menlo"),local("DejaVu Sans Mono");ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
+
 /* Hallmark · checked: 2026-12-03 · genre: modern-minimal (inferred: B2B contractor, one enquiry action)
  * floor: 0 FAIL · fixed: 19, 26a, 26b, 34, 39b, 40, 48, 50, 54, 64, 70, 76, F6, F15, F16, F19 · structural: printed (9, 44c, 58, 79)
  * nav: wordmark, four section links, the phone and one action, solid bar · footer: wordmark over the business address and photo credits
@@ -86,7 +90,7 @@
   --d-off:#5E97A2;
 
   --f-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --f-drawing:"IBM Plex Mono","Pretendard Variable",Pretendard,ui-monospace,monospace;
+  --f-drawing:"IBM Plex Mono","Plex Mono Fallback","Pretendard Variable",Pretendard,ui-monospace,monospace;
 
   /* 글자 크기: 본문 17px(1.0625rem) 기준, 약 1.2배 단계. rem이라 브라우저 글자 크기 설정을 따름 */
   --t-cap:0.9375rem;
@@ -1098,6 +1102,51 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
 /* 단계 목록도 같은 100ms 간격으로 */
 .js .steps.rv.in li:nth-child(n){transition-delay:calc((var(--n,1) - 1) * 100ms)}
 .js .steps.rv.in li:nth-child(2){--n:2}.js .steps.rv.in li:nth-child(3){--n:3}.js .steps.rv.in li:nth-child(4){--n:4}.js .steps.rv.in li:nth-child(5){--n:5}
+
+/* ---------- 모바일 첫 화면: 제목·버튼·3D 도면(B1까지)·층별 현황판이 하단 고정 버튼 위에 모두 들어오도록 ---------- */
+@media (max-width:600px){
+  .hero{padding-top:calc(73px + 18px)}
+  .hero .dwg{display:none}
+  .hero-head{row-gap:14px}
+  .hero h1{font-size:clamp(2.5rem,11.6vw,3rem)}
+  .hero-side p{font-size:.9375rem;line-height:1.6}
+  .hero .ctas{margin-top:0;gap:8px 16px;flex-wrap:nowrap}
+  .hero .ctas .btn{min-height:48px;padding:0 20px}
+  .hero .ctas .textlink{padding:12px 0;white-space:nowrap}
+  .panel{margin-top:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .panel figure.iso{padding:12px 0 4px}
+  .iso-stage{--lg:26px;--rg:6px;--s:min(120px,calc((100cqw - var(--lg) - var(--rg)) / 1.414))}
+  .iso .t-r{display:none}
+  .iso .t-fl b{font-size:11px;right:8px}
+  .board{border-top:0;border-left:1px solid var(--c-on-dark-line);padding:12px 0 10px 12px;justify-content:center}
+  .board .board-h{font-size:.75rem;margin-bottom:6px;line-height:1.4}
+  .board li{grid-template-columns:24px minmax(0,1fr);gap:0 6px;margin:0;padding:5px 0 5px 4px;font-size:.8125rem;line-height:1.3}
+  .board li .st{grid-column:2;font-size:.75rem}
+}
+/* ---------- 모바일 세로 길이 단축: 섹션 여백·점검 카드·분야 탭·전후 사진 ---------- */
+@media (max-width:600px){
+  .sec{padding:64px 0}
+  .statement{padding:52px 0}
+  .tile{grid-template-columns:88px minmax(0,1fr);padding:12px 0}
+  .tile > span:last-child{line-height:1.5}
+  .tab{padding:14px 0 6px}
+  .tab .no{margin-bottom:2px}
+  .pair2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pair2 img{aspect-ratio:4/5;border-radius:var(--r)}
+  .pair2 figure::before{inset:8px}
+  .pair2 .ba-tag{top:14px;left:14px;font-size:.75rem;padding:4px 8px}
+}
+/* ---------- 폼 오류: 빠진 칸을 입력창 자체에서 바로 알아보도록 ---------- */
+.field.is-err label,.field.is-err legend{color:var(--c-error)}
+.field.is-err input,.field.is-err textarea{border-color:var(--c-error);border-width:2px;background-color:color-mix(in srgb,var(--c-error) 6%,var(--c-paper));box-shadow:0 0 0 3px color-mix(in srgb,var(--c-error) 18%,transparent)}
+.field.is-err input:focus-visible{outline-color:var(--c-error)}
+.err-msg{display:flex;align-items:center;gap:6px;margin-top:6px}
+.err-msg::before{content:"!";flex:none;display:grid;place-content:center;width:18px;height:18px;border-radius:50%;background:var(--c-error);color:var(--c-paper);font-size:12px;font-weight:700;line-height:1}
+.err-msg[hidden]{display:none}
+.consent.is-err .u433-row{color:var(--c-error)}
+@keyframes errshake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.err-shake input,.err-shake textarea,.err-shake .u433-cb{animation:errshake 360ms ease 1}
+@media (prefers-reduced-motion:reduce){.err-shake input,.err-shake textarea,.err-shake .u433-cb{animation:none}}
 </style>
 </head>
 <body>
@@ -1341,7 +1390,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     <div class="ba-wrap">
       <div class="quotes-head">
         <h3>교체가 필요한 배관과 교체한 배관</h3>
-        <p class="draft-note">포트폴리오용 가상의 예시안입니다. 실제 같은 현장의 공사 전후 사진으로 바꿔 넣으세요.</p>
+        <p class="draft-note">부식·누수가 반복되는 노후 배관을 걷어 내고, 보온·도장까지 마친 표준 배관으로 교체합니다.</p>
       </div>
       <div class="pair2">
         <figure>
@@ -1818,27 +1867,49 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       go.removeAttribute('aria-disabled');
     }
   };
-  boxes.forEach(b => b.addEventListener('change', update));
+  // 카드를 고르는 즉시 신청서(시설 유형·현재 문제)에 반영합니다.
+  // 버튼을 누르지 않고 직접 스크롤하거나 상단 메뉴로 내려와도 고른 내용이 채워져 있습니다.
+  const issue = document.getElementById('f-issue');
+  const note = document.getElementById('prefill-note');
+  let autoIssue = '';            // 체크 카드가 자동으로 넣은 문구
+  const autoFac = new Set();     // 체크 카드가 자동으로 고른 시설 유형
+  document.querySelectorAll('input[name="facility"]').forEach(c => c.addEventListener('change', () => autoFac.delete(c.value)));
+  const sync = () => {
+    const on = boxes.filter(b => b.checked);
+    const types = new Set(on.map(b => b.dataset.type));
+    document.querySelectorAll('input[name="facility"]').forEach(c => {
+      if (types.has(c.value) && !c.checked) { c.checked = true; autoFac.add(c.value); }
+      else if (!types.has(c.value) && autoFac.has(c.value)) { c.checked = false; autoFac.delete(c.value); }
+    });
+    const picked = on.map(b => b.dataset.issue).join(', ');
+    const cur = issue.value;
+    if (autoIssue && cur.startsWith(autoIssue)) {
+      const rest = cur.slice(autoIssue.length).replace(/^,\s*/, '');
+      issue.value = [picked, rest].filter(Boolean).join(', ');
+      autoIssue = picked;
+    } else if (!cur.trim()) {
+      issue.value = picked; autoIssue = picked;
+    } else {
+      const add = on.map(b => b.dataset.issue).filter(t => !cur.includes(t));
+      if (add.length) issue.value = cur.trim() + ', ' + add.join(', ');
+    }
+    if (on.length) {
+      document.getElementById('prefill-text').textContent = `점검 체크에서 고른 ${on.length}개 항목을 담았습니다. 필요하면 고쳐 주세요.`;
+      note.hidden = false;
+    } else note.hidden = true;
+  };
+  boxes.forEach(b => b.addEventListener('change', () => { update(); sync(); }));
   go.addEventListener('keydown', e => { if (e.key === 'Enter' && go.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
   go.addEventListener('click', e => {
-    const on = boxes.filter(b => b.checked);
-    if (!on.length) { e.preventDefault(); return; }
-    [...new Set(on.map(b => b.dataset.type))].forEach(t => {
-      const c = document.querySelector(`input[name="facility"][value="${t}"]`);
-      if (c) c.checked = true;
-    });
-    const issue = document.getElementById('f-issue');
-    const picked = on.map(b => b.dataset.issue).join(', ');
-    if (!issue.value.trim()) issue.value = picked;
-    else if (!issue.value.includes(picked)) issue.value = issue.value.trim() + ', ' + picked;
-    const note = document.getElementById('prefill-note');
-    document.getElementById('prefill-text').textContent = `점검 체크에서 고른 ${on.length}개 항목을 담았습니다. 필요하면 고쳐 주세요.`;
-    note.hidden = false;
+    if (!boxes.some(b => b.checked)) { e.preventDefault(); return; }
+    sync();
     const fld = issue.closest('.field');
     fld.classList.add('flash');
     setTimeout(() => fld.classList.remove('flash'), 1600);
     setTimeout(() => document.getElementById('f-co').focus({preventScroll:true}), 500);
   });
+  // 뒤로 가기 등으로 체크 상태가 복원된 경우에도 맞춰 둡니다
+  if (boxes.some(b => b.checked)) { update(); sync(); }
   document.getElementById('prefill-x').addEventListener('click', () => { document.getElementById('prefill-note').hidden = true; document.getElementById('f-co').focus(); });
 
   // ---- 시공 분야 탭 ----
@@ -1910,13 +1981,16 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   ];
   const runCheck = ([id, eid, fn]) => {
     const el = document.getElementById(id), em = document.getElementById(eid), m = fn(el);
-    if (m) { el.setAttribute('aria-invalid', 'true'); em.textContent = m; em.hidden = false; }
-    else { el.removeAttribute('aria-invalid'); em.hidden = true; }
+    const box = el.closest('.field') || el.closest('.consent');
+    if (m) { el.setAttribute('aria-invalid', 'true'); em.textContent = m; em.hidden = false; if (box) box.classList.add('is-err'); }
+    else { el.removeAttribute('aria-invalid'); em.hidden = true; if (box) box.classList.remove('is-err'); }
     return m ? el : null;
   };
   checks.forEach(c => {
     const el = document.getElementById(c[0]);
     el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => { if (el.hasAttribute('aria-invalid')) runCheck(c); });
+    // 고치는 즉시 빨간 표시가 풀리도록, 입력 중에도 다시 확인합니다
+    if (el.type !== 'checkbox') el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid') && !c[2](el)) runCheck(c); });
   });
   let dirty = false;
   form.addEventListener('input', e => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea')) dirty = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(f => f.value.trim()); });
@@ -1927,8 +2001,12 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     const bad = checks.map(runCheck).filter(Boolean);
     if (bad.length) {
       out.className = 'form-msg err';
-      out.textContent = `확인이 필요한 항목이 ${bad.length}개 있습니다. 표시된 칸을 고쳐 주세요.`;
-      bad[0].focus();
+      const names = bad.map(el => { const l = el.id === 'f-agree' ? '개인정보 동의' : (document.querySelector(`label[for="${el.id}"]`) || {}).firstChild?.textContent; return (l || '').trim(); }).filter(Boolean);
+      out.textContent = `${names.join(', ')} 항목을 확인해 주세요. 빨간색으로 표시한 칸입니다.`;
+      const rmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      bad[0].scrollIntoView({ block: 'center', behavior: rmo ? 'instant' : 'smooth' });
+      bad[0].focus({ preventScroll: true });
+      if (!rmo) bad.forEach(el => { const b = el.closest('.field') || el.closest('.consent'); if (b) { b.classList.remove('err-shake'); void b.offsetWidth; b.classList.add('err-shake'); } });
       return;
     }
     // 접수처가 연결되기 전에는 전송하지 않습니다 (data-endpoint가 비어 있음)
@@ -2148,6 +2226,30 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       setTimeout(function () { top.classList.remove('is-fly'); }, 700);
     });
   }
+})();
+</script>
+<script>
+/* 아래쪽 사진 미리 받기: 첫 화면이 다 뜬 뒤 쉬는 틈에 나머지 사진을 순서대로 받아 둡니다.
+   빠르게 내려도 사진이 뒤늦게 뜨지 않도록 하되, 첫 화면 로딩은 방해하지 않습니다. */
+(function () {
+  var c = navigator.connection;
+  if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+  var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
+  var warm = function () {
+    var imgs = [].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+    var next = function () {
+      var img = imgs.shift();
+      if (!img) return;
+      img.loading = 'eager';
+      if (img.complete) { next(); return; }
+      var go = function () { idle(next); };
+      img.addEventListener('load', go, { once: true });
+      img.addEventListener('error', go, { once: true });
+    };
+    for (var i = 0; i < 3; i++) next();
+  };
+  var start = function () { setTimeout(function () { idle(warm); }, 600); };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 })();
 </script>
 </body>
