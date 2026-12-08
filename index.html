@@ -11,17 +11,66 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="온율기술 | 공장·빌딩·물류센터 냉난방·공조·기계설비 전문 시공">
 <meta property="og:description" content="운영을 멈추지 않고 시공하는 기계설비 전문기업. 무료 현장진단을 신청하세요.">
-<meta name="twitter:card" content="summary">
-<!-- 도면 표기용 IBM Plex Mono(SIL OFL 1.1)는 사이트에 직접 두고 미리 받아, 늦게 뜨거나 기본 글꼴로 바뀌어 보이지 않게 합니다 -->
-<link rel="preload" href="fonts/ibm-plex-mono-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content="온율기술">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://onyul.example/">
+<meta property="og:image" content="https://onyul.example/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="짙은 청록 도면 바탕에 '멈추지 않고 설비를 바꿉니다'라고 적힌 온율기술 안내 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://onyul.example/">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="img/web/favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "name": "온율기술",
+  "url": "https://onyul.example/",
+  "logo": "https://onyul.example/img/web/favicon.png",
+  "image": "https://onyul.example/img/og-image.jpg",
+  "description": "공장·물류센터·빌딩의 냉난방, 공조·환기, 기계설비를 운영을 멈추지 않고 시공하는 기계설비 전문기업",
+  "telephone": "+82-2-0123-4567",
+  "address": { "@type": "PostalAddress", "addressRegion": "경기도", "addressLocality": "성남시 분당구", "addressCountry": "KR" },
+  "areaServed": ["서울특별시", "경기도", "인천광역시"],
+  "knowsAbout": ["냉난방기 교체", "공조·환기 설비", "기계설비 개선", "노후 배관 교체", "기계설비 성능점검"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap"></noscript>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<noscript><style>:root{--f-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Pretendard Fallback","Malgun Gothic",sans-serif!important;--f-drawing:"IBM Plex Mono","Pretendard Variable",Pretendard,ui-monospace,monospace!important}</style></noscript>
+<script>
+/* 글꼴 한 번에 켜기: 이 페이지 글자에 필요한 Pretendard 조각과 IBM Plex Mono를 먼저 받아 두고, 다 오면 .fonts-on으로 한 번에 바꿉니다 */
+(function () {
+  var d = document, root = d.documentElement, done;
+  // 글꼴이 바뀐 뒤 글자 폭을 재는 스크립트(제목 밑줄, 타자 효과)는 window.onyulFonts를 기다립니다
+  window.onyulFonts = new Promise(function (res) { done = res; });
+  var on = function () { root.classList.add('fonts-on'); done(); };
+  // 주소에 #이 있거나 페이지 안 링크를 누르면, 아직 배치하지 않은 구간까지 먼저 배치해 목적지로 정확히 이동합니다
+  if (location.hash) root.classList.add('cv-off');
+  d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) root.classList.add('cv-off'); }, true);
+  if (!d.fonts || !d.fonts.load) { on(); return; }
+  var has = function (name) { var ok = false; d.fonts.forEach(function (f) { if (f.family.replace(/["']/g, '') === name) ok = true; }); return ok; };
+  var tries = 0;
+  var go = function () {
+    if ((!has('Pretendard Variable') || !has('IBM Plex Mono')) && tries++ < 120) { setTimeout(go, 50); return; }
+    var text = '';
+    d.querySelectorAll('header, main, footer').forEach(function (el) { text += el.textContent; });
+    d.querySelectorAll('[placeholder]').forEach(function (el) { text += el.placeholder; });
+    Promise.all([
+      d.fonts.load('1em "Pretendard Variable"', text.replace(/s+/g, ' ')),
+      d.fonts.load('500 1em "IBM Plex Mono"', 'A0'),
+      d.fonts.load('600 1em "IBM Plex Mono"', 'A0')
+    ]).then(on, on);
+  };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
 <style>
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* 글꼴이 오기 전 잠깐 쓰는 대체 글꼴: 글자 폭(0.6em)과 높이를 Plex Mono에 맞춰 바뀔 때 흔들림이 없게 */
-@font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("CourierNewPSMT"),local("Menlo"),local("DejaVu Sans Mono");ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
-
 /* Hallmark · checked: 2026-12-03 · genre: modern-minimal (inferred: B2B contractor, one enquiry action)
  * floor: 0 FAIL · fixed: 19, 26a, 26b, 34, 39b, 40, 48, 50, 54, 64, 70, 76, F6, F15, F16, F19 · structural: printed (9, 44c, 58, 79)
  * nav: wordmark, four section links, the phone and one action, solid bar · footer: wordmark over the business address and photo credits
@@ -44,6 +93,14 @@
 /* Hallmark · dropped pipe-valve-work.jpg, control-dashboard.jpg · moved from service tabs to the process step photos, all five sit in the figure and cross-fade */
 /* Hallmark · dropped hatch, sch-t, sch-d · the flat hero schematic became a CSS 3D building; the figure carries the same description as its aria-label */
 /* Hallmark · waive 39b · button.sbtn in .steps · a step tab holding a title and a sentence, not a marketing button; the whole step is the hit area */
+/* while Pretendard is still on its way, Windows draws Malgun Gothic scaled to Pretendard's width (measured: 87%), so the hero text keeps its line breaks when the web font swaps in */
+@font-face{font-family:"Pretendard Fallback";src:local("Malgun Gothic");size-adjust:87%}
+/* 화면 밖 구간은 가까워질 때 배치합니다. 첫 배치와 글꼴 전환 때 페이지 전체를 다시 배치하지 않도록 (높이는 한 번 그린 뒤 기억). 신청서 구간은 접근성 검사가 배경을 잘못 읽어 늘 그대로 그립니다 */
+main > section:not(.hero):not(.contact-sec){content-visibility:auto;contain-intrinsic-size:auto 1100px}
+/* 페이지 안 링크로 이동할 때는 모든 구간을 먼저 배치해 목적지 위치가 정확하게 (.cv-off, 위 글꼴 스크립트에서 켬) */
+html.cv-off main > section{content-visibility:visible!important}
+:root.fonts-on{--f-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Pretendard Fallback","Malgun Gothic",sans-serif;--f-drawing:"IBM Plex Mono","Pretendard Variable",Pretendard,ui-monospace,monospace}
+
 
 /* 온율기술 브랜드 토큰
    온(溫, 온도) + 율(律, 조율): 온도를 정확히 맞추는 회사
@@ -89,8 +146,9 @@
   --d-chw:#9FE3EC;
   --d-off:#5E97A2;
 
-  --f-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --f-drawing:"IBM Plex Mono","Plex Mono Fallback","Pretendard Variable",Pretendard,ui-monospace,monospace;
+  /* 웹 글꼴은 필요한 조각을 모두 받은 뒤 한 번에 켭니다(.fonts-on). 조각이 도착할 때마다 페이지 전체를 다시 배치하지 않도록 */
+  --f-sans:-apple-system,"Apple SD Gothic Neo","Pretendard Fallback","Malgun Gothic",sans-serif;
+  --f-drawing:ui-monospace,"Pretendard Fallback","Malgun Gothic",monospace;
 
   /* 글자 크기: 본문 17px(1.0625rem) 기준, 약 1.2배 단계. rem이라 브라우저 글자 크기 설정을 따름 */
   --t-cap:0.9375rem;
@@ -445,6 +503,7 @@ footer .mark .m-warm{fill:var(--c-logo-warm-lt)}
 footer .mark .m-cool{fill:var(--c-logo-cool-lt);stroke:var(--c-brand-deep)}
 footer .tagline{margin-top:12px}
 footer address{font-style:normal;line-height:1.9}
+footer address a{color:var(--c-on-dark);text-underline-offset:3px}
 .foot-nav{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:0 32px;align-content:start}
 .foot-nav a{display:flex;align-items:center;min-height:44px;color:var(--c-on-dark-2);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.foot-nav a:hover{color:var(--c-on-dark);text-decoration:underline;text-underline-offset:4px}}
@@ -462,7 +521,8 @@ footer .credits p{padding:4px 0 8px;max-width:72ch}
 /* 1. 첫 화면: 한 번만, 위에서 아래로 차례대로 */
 @keyframes rise{from{opacity:0;transform:translateY(var(--lift))}}
 @keyframes fade{from{opacity:0}}
-.hero-side p,.hero .ctas,.panel,.trust li{animation:rise var(--dur-enter) var(--ease-out) both}
+/* the lede is the largest text on a phone's first screen: it stands still so it paints at once */
+.hero .ctas,.panel,.trust li{animation:rise var(--dur-enter) var(--ease-out) both}
 /* 제목: 흐릿한 상태에서 초점이 맞듯 또렷해짐 (Blur Reveal) */
 @keyframes focusin{from{opacity:0;filter:blur(10px);transform:translateY(var(--lift))}}
 .hero h1 span{animation:focusin 720ms var(--ease-out) both}
@@ -486,7 +546,6 @@ footer .credits p{padding:4px 0 8px;max-width:72ch}
 .js #cta-title .ul{background-size:0% .16em;transition:background-size 800ms var(--ease-in-out) 300ms}
 .js #cta-title.ul-on .ul{background-size:100% .16em}
 @media (prefers-reduced-motion:reduce){.js .closing .mk,.js #cta-title .ul{transition:none}}
-.hero-side p{animation-delay:140ms}
 .hero .ctas{animation-delay:200ms}
 .panel{animation-delay:260ms}
 .trust li:nth-child(1){animation-delay:380ms}
@@ -496,9 +555,9 @@ footer .credits p{padding:4px 0 8px;max-width:72ch}
 .board li{animation:fade 400ms ease both}
 .board li:nth-child(1){animation-delay:420ms}.board li:nth-child(2){animation-delay:480ms}.board li:nth-child(3){animation-delay:530ms}.board li:nth-child(4){animation-delay:570ms}.board li:nth-child(5){animation-delay:600ms}
 /* 공사 중인 층은 천천히 숨 쉬듯: 지금 작업 중이라는 상태 표시 */
-@keyframes work{50%{opacity:.55}}
-.board li.work .st{animation:work 2.4s ease-in-out 4}
-@media (prefers-reduced-motion:reduce){.board li.work .st{animation:none}}
+@keyframes work{50%{opacity:.2}}
+.board li.work .st::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:.15em;animation:work 2.4s ease-in-out 4}
+@media (prefers-reduced-motion:reduce){.board li.work .st::before{animation:none}}
 
 /* 2. 스크롤: 섹션 머리와 큰 덩어리만, 아래에서 살짝 */
 .js .rv{opacity:0;transform:translateY(var(--lift));transition:opacity var(--dur-enter) var(--ease-out),transform var(--dur-enter) var(--ease-out)}
@@ -809,7 +868,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .dwg{display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2vw,24px);font:600 var(--t-sm)/1 var(--f-drawing);letter-spacing:.02em;color:var(--c-brand)}
 .dwg b{font-weight:600;padding:5px 8px;border:1.5px solid currentColor}
 .dwg::after{content:"";order:2;flex:1;height:1px;background:currentColor;opacity:.3}
-.dwg i{order:3;font-style:normal;opacity:.75}
+.dwg i{order:3;font-style:normal}
 .band .dwg{color:var(--c-on-dark-3)}
 
 .hero{position:relative;background-color:var(--c-brand-deep);color:var(--c-on-dark);padding:clamp(40px,4.4vw,64px) 0 0;
@@ -888,13 +947,14 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .hero h1 span{animation:none}
 .hero h1 .u237-ln{display:block;overflow:hidden;padding:0 0 .06em}
 .hero h1 .u237-ln .u237-in{display:inline-block;color:inherit;transform-origin:0 100%}
-.js .hero h1 .u237-in{transform:translateY(108%) rotate(4deg)}
-.js .hero h1.is-in .u237-in{transform:none;transition:transform .9s cubic-bezier(.2,.9,.2,1) calc(var(--i) * 95ms)}
+/* the headline rises on first paint, from CSS alone: it never waits for the script at the end of the page, so a slow phone shows it at once instead of hiding it again later */
+@keyframes u237-rise{from{transform:translateY(108%) rotate(4deg)}}
+.hero h1 .u237-in{animation:u237-rise .9s cubic-bezier(.2,.9,.2,1) calc(var(--i) * 95ms) both}
 .u237-u{position:absolute;left:-4px;top:0;width:210px;height:22px;overflow:visible;fill:none;stroke:var(--c-signal);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s ease;pointer-events:none}
 .js .u237-u{visibility:hidden}.js .u237-h.is-placed .u237-u{visibility:visible}
 html:not(.js) .u237-u{stroke-dashoffset:0}
 .u237-h.is-drawn .u237-u{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.6,0,.2,1)}
-@media (prefers-reduced-motion:reduce){.js .hero h1 .u237-in{transform:none;transition:none}.u237-u,.u237-h.is-drawn .u237-u{transition:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .u237-in{animation:none}.u237-u,.u237-h.is-drawn .u237-u{transition:none}}
 
 /* Lucian UX/UI Prompt #260 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#260 : 청록 띠 문장 */
 .closing .u260-w{color:color-mix(in oklab,var(--c-on-dark-3) calc(var(--f,0) * 100%),var(--u260-dim));transition:color .15s}
@@ -1102,58 +1162,15 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
 /* 단계 목록도 같은 100ms 간격으로 */
 .js .steps.rv.in li:nth-child(n){transition-delay:calc((var(--n,1) - 1) * 100ms)}
 .js .steps.rv.in li:nth-child(2){--n:2}.js .steps.rv.in li:nth-child(3){--n:3}.js .steps.rv.in li:nth-child(4){--n:4}.js .steps.rv.in li:nth-child(5){--n:5}
-
-/* ---------- 모바일 첫 화면: 제목·버튼·3D 도면(B1까지)·층별 현황판이 하단 고정 버튼 위에 모두 들어오도록 ---------- */
-@media (max-width:600px){
-  .hero{padding-top:calc(73px + 18px)}
-  .hero .dwg{display:none}
-  .hero-head{row-gap:14px}
-  .hero h1{font-size:clamp(2.5rem,11.6vw,3rem)}
-  .hero-side p{font-size:.9375rem;line-height:1.6}
-  .hero .ctas{margin-top:0;gap:8px 16px;flex-wrap:nowrap}
-  .hero .ctas .btn{min-height:48px;padding:0 20px}
-  .hero .ctas .textlink{padding:12px 0;white-space:nowrap}
-  .panel{margin-top:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-  .panel figure.iso{padding:12px 0 4px}
-  .iso-stage{--lg:26px;--rg:6px;--s:min(120px,calc((100cqw - var(--lg) - var(--rg)) / 1.414))}
-  .iso .t-r{display:none}
-  .iso .t-fl b{font-size:11px;right:8px}
-  .board{border-top:0;border-left:1px solid var(--c-on-dark-line);padding:12px 0 10px 12px;justify-content:center}
-  .board .board-h{font-size:.75rem;margin-bottom:6px;line-height:1.4}
-  .board li{grid-template-columns:24px minmax(0,1fr);gap:0 6px;margin:0;padding:5px 0 5px 4px;font-size:.8125rem;line-height:1.3}
-  .board li .st{grid-column:2;font-size:.75rem}
-}
-/* ---------- 모바일 세로 길이 단축: 섹션 여백·점검 카드·분야 탭·전후 사진 ---------- */
-@media (max-width:600px){
-  .sec{padding:64px 0}
-  .statement{padding:52px 0}
-  .tile{grid-template-columns:88px minmax(0,1fr);padding:12px 0}
-  .tile > span:last-child{line-height:1.5}
-  .tab{padding:14px 0 6px}
-  .tab .no{margin-bottom:2px}
-  .pair2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .pair2 img{aspect-ratio:4/5;border-radius:var(--r)}
-  .pair2 figure::before{inset:8px}
-  .pair2 .ba-tag{top:14px;left:14px;font-size:.75rem;padding:4px 8px}
-}
-/* ---------- 폼 오류: 빠진 칸을 입력창 자체에서 바로 알아보도록 ---------- */
-.field.is-err label,.field.is-err legend{color:var(--c-error)}
-.field.is-err input,.field.is-err textarea{border-color:var(--c-error);border-width:2px;background-color:color-mix(in srgb,var(--c-error) 6%,var(--c-paper));box-shadow:0 0 0 3px color-mix(in srgb,var(--c-error) 18%,transparent)}
-.field.is-err input:focus-visible{outline-color:var(--c-error)}
-.err-msg{display:flex;align-items:center;gap:6px;margin-top:6px}
-.err-msg::before{content:"!";flex:none;display:grid;place-content:center;width:18px;height:18px;border-radius:50%;background:var(--c-error);color:var(--c-paper);font-size:12px;font-weight:700;line-height:1}
-.err-msg[hidden]{display:none}
-.consent.is-err .u433-row{color:var(--c-error)}
-@keyframes errshake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-.err-shake input,.err-shake textarea,.err-shake .u433-cb{animation:errshake 360ms ease 1}
-@media (prefers-reduced-motion:reduce){.err-shake input,.err-shake textarea,.err-shake .u433-cb{animation:none}}
+/* the hidden trap field: people never see it, form-filling bots fill it and the post is dropped */
+.hp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="grade" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.835 0.117 0.012 0 0  0.042 0.940 0.014 0 0  0.043 0.143 0.814 0 0  0 0 0 1 0"/></filter></svg>
 <a class="skip" href="#main-start">본문으로 건너뛰기</a>
 
-<header class="top">
+<header class="top on-hero">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="온율기술 홈" translate="no">
       <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lg-h"><circle cx="50" cy="50" r="43.5"/></clipPath></defs><circle class="m-ring" cx="50" cy="50" r="47" fill="none" stroke-width="4"/><g clip-path="url(#lg-h)"><rect class="m-warm" width="100" height="100"/><path class="m-cool" d="M0 52C14 40 22 34 31 35.5C42 37 46 50 52 56C58 62 64 65 70 64C80 62 90 54 100 46V100H0Z" stroke-width="3.4"/></g></svg>
@@ -1261,12 +1278,12 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     </div>
 
     <div class="tiles" role="group" aria-label="현재 겪는 설비 문제">
-      <label class="tile"><input type="checkbox" data-type="공장" data-issue="여름철 작업장 고온"><span class="ph"><img src="img/web/factory-ducts.jpg" width="549" height="292" alt="덕트가 깔린 넓은 공장 천장" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>공장</b><span>여름마다 작업장이 너무 더워서 작업자가 그만두고 불량률이 올라갑니다</span></label>
-      <label class="tile"><input type="checkbox" data-type="물류센터" data-issue="냉동기 고장 시 화물 손실 위험"><span class="ph"><!-- 사진: Rack Manufacturing Expert / Unsplash (unsplash.com/photos/wHfvgx506PM), Unsplash License --><img src="img/web/logistics-warehouse.jpg" srcset="img/web/logistics-warehouse-640.jpg 640w, img/web/logistics-warehouse.jpg 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="525" alt="화물이 높이 쌓인 물류센터 랙 통로" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>물류센터</b><span>냉동기 한 대만 멈춰도 보관 중인 화물이 모두 손실 위험에 놓입니다</span></label>
-      <label class="tile"><input type="checkbox" data-type="빌딩·상가" data-issue="냉난방 민원, 수리비 증가"><span class="ph"><!-- 사진: isaac. / Unsplash (unsplash.com/photos/QWn8x3D1K3I), Unsplash License --><img src="img/web/office-ceiling-ac.jpg" srcset="img/web/office-ceiling-ac-640.jpg 640w, img/web/office-ceiling-ac.jpg 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="750" alt="사무실 천장 아래 벽에 달린 냉난방기" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>빌딩·상가</b><span>냉난방 민원이 쌓이고, 수리비는 해마다 늘어납니다</span></label>
-      <label class="tile"><input type="checkbox" data-type="공장" data-issue="온습도·청정도 기준 미달(인증·감사)"><span class="ph"><!-- 사진: Glsun Mall / Unsplash (unsplash.com/photos/WNX6uk-1LV4), Unsplash License --><img src="img/web/cleanroom-production.jpg" srcset="img/web/cleanroom-production-640.jpg 640w, img/web/cleanroom-production.jpg 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="525" alt="방진복을 입은 작업자들이 일하는 클린룸 생산라인" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>식품·제약 공장</b><span>온습도·청정도 기준을 못 맞춰서 인증 심사와 고객사 감사가 불안합니다</span></label>
-      <label class="tile"><input type="checkbox" data-type="빌딩·상가" data-issue="누수·녹물 반복, 성능점검 지적사항"><span class="ph"><!-- 사진: Sebastian Herrmann / Unsplash (unsplash.com/photos/CFTkTLkmdh4), Unsplash License --><img src="img/web/old-valves.jpg" srcset="img/web/old-valves-640.jpg 640w, img/web/old-valves.jpg 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="525" alt="녹이 슨 오래된 배관 밸브" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>노후 건물</b><span>누수와 녹물이 반복되고, 성능점검에서 지적받은 항목을 어떻게 고칠지 모릅니다</span></label>
-      <label class="tile"><input type="checkbox" data-type="건설현장" data-issue="설비 공정 지연으로 준공 일정 차질"><span class="ph"><!-- 사진: Steffen Lemmerzahl / Unsplash (unsplash.com/photos/13OG1NbFfZk), Unsplash License --><img src="img/web/fitout-ducts-cables.jpg" srcset="img/web/fitout-ducts-cables-640.jpg 640w, img/web/fitout-ducts-cables.jpg 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="750" alt="덕트와 케이블 공사가 진행 중인 신축 건물 내부" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>건설사</b><span>설비 협력업체 공정이 늦어져서 전체 준공 일정이 흔들립니다</span></label>
+      <label class="tile"><input type="checkbox" data-type="공장" data-issue="여름철 작업장 고온"><span class="ph"><img src="img/web/factory-ducts.webp" width="549" height="292" alt="덕트가 깔린 넓은 공장 천장" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>공장</b><span>여름마다 작업장이 너무 더워서 작업자가 그만두고 불량률이 올라갑니다</span></label>
+      <label class="tile"><input type="checkbox" data-type="물류센터" data-issue="냉동기 고장 시 화물 손실 위험"><span class="ph"><!-- 사진: Rack Manufacturing Expert / Unsplash (unsplash.com/photos/wHfvgx506PM), Unsplash License --><img src="img/web/logistics-warehouse.webp" srcset="img/web/logistics-warehouse-640.webp 640w, img/web/logistics-warehouse.webp 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="525" alt="화물이 높이 쌓인 물류센터 랙 통로" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>물류센터</b><span>냉동기 한 대만 멈춰도 보관 중인 화물이 모두 손실 위험에 놓입니다</span></label>
+      <label class="tile"><input type="checkbox" data-type="빌딩·상가" data-issue="냉난방 민원, 수리비 증가"><span class="ph"><!-- 사진: isaac. / Unsplash (unsplash.com/photos/QWn8x3D1K3I), Unsplash License --><img src="img/web/office-ceiling-ac.webp" srcset="img/web/office-ceiling-ac-640.webp 640w, img/web/office-ceiling-ac.webp 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="750" alt="사무실 천장 아래 벽에 달린 냉난방기" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>빌딩·상가</b><span>냉난방 민원이 쌓이고, 수리비는 해마다 늘어납니다</span></label>
+      <label class="tile"><input type="checkbox" data-type="공장" data-issue="온습도·청정도 기준 미달(인증·감사)"><span class="ph"><!-- 사진: Glsun Mall / Unsplash (unsplash.com/photos/WNX6uk-1LV4), Unsplash License --><img src="img/web/cleanroom-production.webp" srcset="img/web/cleanroom-production-640.webp 640w, img/web/cleanroom-production.webp 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="525" alt="방진복을 입은 작업자들이 일하는 클린룸 생산라인" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>식품·제약 공장</b><span>온습도·청정도 기준을 못 맞춰서 인증 심사와 고객사 감사가 불안합니다</span></label>
+      <label class="tile"><input type="checkbox" data-type="빌딩·상가" data-issue="누수·녹물 반복, 성능점검 지적사항"><span class="ph"><!-- 사진: Sebastian Herrmann / Unsplash (unsplash.com/photos/CFTkTLkmdh4), Unsplash License --><img src="img/web/old-valves.webp" srcset="img/web/old-valves-640.webp 640w, img/web/old-valves.webp 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="525" alt="녹이 슨 오래된 배관 밸브" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>노후 건물</b><span>누수와 녹물이 반복되고, 성능점검에서 지적받은 항목을 어떻게 고칠지 모릅니다</span></label>
+      <label class="tile"><input type="checkbox" data-type="건설현장" data-issue="설비 공정 지연으로 준공 일정 차질"><span class="ph"><!-- 사진: Steffen Lemmerzahl / Unsplash (unsplash.com/photos/13OG1NbFfZk), Unsplash License --><img src="img/web/fitout-ducts-cables.webp" srcset="img/web/fitout-ducts-cables-640.webp 640w, img/web/fitout-ducts-cables.webp 1200w" sizes="(max-width:560px) 112px, (max-width:900px) 46vw, 344px" width="1200" height="750" alt="덕트와 케이블 공사가 진행 중인 신축 건물 내부" loading="lazy" decoding="async"></span><i class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></i><b>건설사</b><span>설비 협력업체 공정이 늦어져서 전체 준공 일정이 흔들립니다</span></label>
     </div>
 
     <div class="verdict" aria-live="polite">
@@ -1282,7 +1299,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
 <section class="statement" aria-label="온율기술이 문제를 대하는 방식">
   <div class="wrap">
     <div class="closing-row">
-      <!-- 사진: Singapore Stock Photos / Unsplash (unsplash.com/photos/iS5GDeLDk0E), Unsplash License --><img src="img/web/rooftop-crew.jpg" srcset="img/web/rooftop-crew-640.jpg 640w, img/web/rooftop-crew.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="675" alt="옥상에서 작업자들이 실외기 덕트를 정비하는 모습" loading="lazy" decoding="async">
+      <!-- 사진: Singapore Stock Photos / Unsplash (unsplash.com/photos/iS5GDeLDk0E), Unsplash License --><img src="img/web/rooftop-crew.webp" srcset="img/web/rooftop-crew-640.webp 640w, img/web/rooftop-crew.webp 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="675" alt="옥상에서 작업자들이 실외기 덕트를 정비하는 모습" loading="lazy" decoding="async">
       <p class="closing">고장 날 때마다 고치는 방식으로는 비용도, 위험도 줄어들지 않습니다.<strong><span class="mk">원인을 진단하고, 운영을 멈추지 않으면서 근본적으로 바꿔야 합니다.</span></strong></p>
     </div>
   </div>
@@ -1314,7 +1331,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       </div>
 
       <div>
-        <article class="tabpanel" role="tabpanel" id="p-1" aria-labelledby="t-1">
+        <div class="tabpanel" role="tabpanel" id="p-1" aria-labelledby="t-1">
           <div class="shot draw"><svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="냉난방 계통도: 냉동기에서 만든 냉수가 실내기 3대로 가고, 냉동기와 냉각탑 사이를 냉각수가 오갑니다">
 <path class="flow" d="M180 214 H530 V84" fill="none" stroke-width="3" style="stroke:var(--c-signal)"/>
 <path class="flow" d="M570 84 V238 H180" fill="none" stroke-width="3" opacity=".5" style="stroke:var(--c-signal)"/>
@@ -1334,9 +1351,9 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
           </ul></div>
           <div class="tp-side"><div class="who"><h4>이런 분께 맞습니다</h4><ul><li>노후 장비 수리비가 계속 늘어나는 건물</li><li>여름 작업장 온도 대책이 필요한 공장</li><li>온도 관리가 사업의 핵심인 저온물류센터</li></ul></div>
           <p class="promise">수리할지 교체할지, 투자금을 몇 년 안에 되찾는지 계산해서 알려드립니다.</p></div></div>
-        </article>
+        </div>
 
-        <article class="tabpanel" role="tabpanel" id="p-2" aria-labelledby="t-2" hidden>
+        <div class="tabpanel" role="tabpanel" id="p-2" aria-labelledby="t-2" hidden>
           <div class="shot draw"><svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="공조·환기 계통도: 외기가 공조기의 필터, 코일, 송풍기를 거쳐 작업장에 공급되고, 실내 공기는 공조기로 돌아오거나 배기팬으로 나갑니다">
 <rect x="420" y="40" width="190" height="200" fill="none" stroke-width="1.5" style="stroke:var(--d-frame)"/>
 <g style="fill:var(--d-equip);stroke:var(--c-on-dark-2)" stroke-width="1.2"><rect x="450" y="46" width="30" height="8"/><rect x="505" y="46" width="30" height="8"/><rect x="560" y="46" width="30" height="8"/></g>
@@ -1358,9 +1375,9 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
           </ul></div>
           <div class="tp-side"><div class="who"><h4>이런 분께 맞습니다</h4><ul><li>작업환경측정에서 지적받은 공장</li><li>HACCP·GMP 인증을 준비하는 식품·제약 기업</li><li>냄새·공기질 민원이 있는 상업시설</li></ul></div>
           <p class="promise">공사 후 측정 결과로 기준 통과를 확인해 드립니다.</p></div></div>
-        </article>
+        </div>
 
-        <article class="tabpanel" role="tabpanel" id="p-3" aria-labelledby="t-3" hidden>
+        <div class="tabpanel" role="tabpanel" id="p-3" aria-labelledby="t-3" hidden>
           <div class="shot draw"><svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="기계설비 계통도: 급수 탱크의 물을 펌프로 3개 층에 보내고 쓴 물은 배수관으로 나갑니다. 2층 배관만 부분 교체합니다">
 <defs><pattern id="hatch2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke-width="2" opacity=".5" style="stroke:var(--c-signal)"/></pattern></defs>
 <g fill="none" stroke-width="1.5" style="stroke:var(--d-frame)"><rect x="320" y="60" width="280" height="220"/><path d="M320 133 H600 M320 206 H600"/></g>
@@ -1384,21 +1401,21 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
           </ul></div>
           <div class="tp-side"><div class="who"><h4>이런 분께 맞습니다</h4><ul><li>준공 15년 이상 된 건물</li><li>성능점검 후속 조치가 필요한 시설</li><li>믿을 만한 설비 협력업체를 찾는 건설사</li></ul></div>
           <p class="promise">부분 교체와 전체 교체 견적을 함께 비교해서 예산에 맞춰 단계적으로 공사할 수 있습니다.</p></div></div>
-        </article>
+        </div>
       </div>
     </div>
     <div class="ba-wrap">
       <div class="quotes-head">
         <h3>교체가 필요한 배관과 교체한 배관</h3>
-        <p class="draft-note">부식·누수가 반복되는 노후 배관을 걷어 내고, 보온·도장까지 마친 표준 배관으로 교체합니다.</p>
+        <p class="draft-note">포트폴리오용 가상의 예시안입니다. 실제 같은 현장의 공사 전후 사진으로 바꿔 넣으세요.</p>
       </div>
       <div class="pair2">
         <figure>
-          <!-- 사진: Peter Herrmann / Unsplash (unsplash.com/photos/atglB161N28), Unsplash License --><img src="img/web/ba-before-pipes.jpg" width="1200" height="675" alt="녹슬고 낡은 배관이 벽을 따라 늘어선 기계실" loading="lazy" decoding="async">
+          <!-- 사진: Peter Herrmann / Unsplash (unsplash.com/photos/atglB161N28), Unsplash License --><img src="img/web/ba-before-pipes.webp" width="1200" height="675" alt="녹슬고 낡은 배관이 벽을 따라 늘어선 기계실" loading="lazy" decoding="async">
           <span class="ba-tag" aria-hidden="true">노후 배관</span>
         </figure>
         <figure>
-          <!-- 사진: Samuel Sianipar / Unsplash (unsplash.com/photos/scUBcasSvbE), Unsplash License --><img src="img/web/ba-after-pipes.jpg" width="1200" height="675" alt="새로 도장한 플랜지 배관이 가지런히 설치된 모습" loading="lazy" decoding="async">
+          <!-- 사진: Samuel Sianipar / Unsplash (unsplash.com/photos/scUBcasSvbE), Unsplash License --><img src="img/web/ba-after-pipes.webp" width="1200" height="675" alt="새로 도장한 플랜지 배관이 가지런히 설치된 모습" loading="lazy" decoding="async">
           <span class="ba-tag" aria-hidden="true">교체 후 표준 시공</span>
         </figure>
       </div>
@@ -1417,11 +1434,11 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
         <p>어떤 공사든 다섯 단계로 진행합니다. 공사 중에도 건물은 평소처럼 돌아갑니다.</p>
       </div>
       <figure class="step-photo" id="step-photo">
-        <img class="sp on" src="img/web/engineer-tablet.jpg" width="540" height="354" alt="태블릿을 들고 천장 덕트 상태를 확인하는 엔지니어" loading="lazy" decoding="async">
-        <img class="sp" src="img/web/construction-plan.jpg" width="826" height="298" alt="현장 앞에 놓인 안전모와 공사 도면" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="sp" src="img/web/pipe-valve-work.jpg" width="547" height="292" alt="작업자가 급수 배관의 밸브를 점검하는 모습" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="sp" src="img/web/pressure-check.jpg" width="826" height="283" alt="엔지니어가 배관의 압력계를 확인하는 모습" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="sp" src="img/web/control-dashboard.jpg" width="544" height="283" alt="건물 설비 상태를 보여주는 자동제어 모니터" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="sp on" src="img/web/engineer-tablet.webp" width="540" height="354" alt="태블릿을 들고 천장 덕트 상태를 확인하는 엔지니어" loading="lazy" decoding="async">
+        <img class="sp" src="img/web/construction-plan.webp" width="826" height="298" alt="현장 앞에 놓인 안전모와 공사 도면" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="sp" src="img/web/pipe-valve-work.webp" width="547" height="292" alt="작업자가 급수 배관의 밸브를 점검하는 모습" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="sp" src="img/web/pressure-check.webp" width="826" height="283" alt="엔지니어가 배관의 압력계를 확인하는 모습" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="sp" src="img/web/control-dashboard.webp" width="544" height="283" alt="건물 설비 상태를 보여주는 자동제어 모니터" aria-hidden="true" loading="lazy" decoding="async">
         <figcaption id="step-cap">1단계 현장진단</figcaption>
       </figure>
     </div>
@@ -1470,7 +1487,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     <div class="quotes" tabindex="0" role="region" aria-label="고객 후기 목록">
       <figure class="quote">
           <p class="q-head"><span class="q-no">후기 1</span><span class="q-ex">예시</span><span class="q-tag">공장, 냉난방 교체</span></p>
-        <img src="img/web/chiller-plant.jpg" width="544" height="354" alt="은색 보온 배관으로 연결된 냉동기가 늘어선 기계실" loading="lazy" decoding="async">
+        <img src="img/web/chiller-plant.webp" width="544" height="354" alt="은색 보온 배관으로 연결된 냉동기가 늘어선 기계실" loading="lazy" decoding="async">
         <div class="quote-body">
           <p class="q-result"><b>5일</b><span>여름휴가 기간 안에 냉동기 2대 교체</span></p>
           <blockquote>“여름 휴가 닷새 동안 냉동기 두 대를 바꿨습니다. 휴가가 끝난 첫날 라인이 그대로 돌았고, 작업장 온도도 눈에 띄게 내려갔습니다.”</blockquote>
@@ -1479,7 +1496,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       </figure>
       <figure class="quote">
           <p class="q-head"><span class="q-no">후기 2</span><span class="q-ex">예시</span><span class="q-tag">물류센터, 냉동설비</span></p>
-        <!-- 사진: Rodrigo Kambara / Unsplash (unsplash.com/photos/EeGDWAm6z00), Unsplash License --><img src="img/web/case-cold-compressor.jpg" srcset="img/web/case-cold-compressor-640.jpg 640w, img/web/case-cold-compressor.jpg 800w" sizes="(max-width:760px) 86vw, 544px" width="800" height="533" alt="공장 바닥에 설치된 대형 압축기와 저장 탱크" loading="lazy" decoding="async">
+        <!-- 사진: Rodrigo Kambara / Unsplash (unsplash.com/photos/EeGDWAm6z00), Unsplash License --><img src="img/web/case-cold-compressor.webp" srcset="img/web/case-cold-compressor-640.webp 640w, img/web/case-cold-compressor.webp 800w" sizes="(max-width:760px) 86vw, 544px" width="800" height="533" alt="공장 바닥에 설치된 대형 압축기와 저장 탱크" loading="lazy" decoding="async">
         <div class="quote-body">
           <p class="q-result"><b>0일</b><span>공사 중 출고를 멈춘 날</span></p>
           <blockquote>“창고를 비우지 않고 구역을 나눠 공사했습니다. 공사 중 압축기가 멈췄을 때도 밤늦게 바로 와 주셨습니다.”</blockquote>
@@ -1488,7 +1505,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       </figure>
       <figure class="quote">
           <p class="q-head"><span class="q-no">후기 3</span><span class="q-ex">예시</span><span class="q-tag">빌딩, 기계설비 개선</span></p>
-        <!-- 사진: Olek Buzunov / Unsplash (unsplash.com/photos/gd8HUp22NgM), Unsplash License --><img src="img/web/case-building-repipe.jpg" srcset="img/web/case-building-repipe-640.jpg 640w, img/web/case-building-repipe.jpg 800w" sizes="(max-width:760px) 86vw, 544px" width="800" height="533" alt="벽을 열고 새 급수 배관으로 교체 중인 노후 건물 내부" loading="lazy" decoding="async">
+        <!-- 사진: Olek Buzunov / Unsplash (unsplash.com/photos/gd8HUp22NgM), Unsplash License --><img src="img/web/case-building-repipe.webp" srcset="img/web/case-building-repipe-640.webp 640w, img/web/case-building-repipe.webp 800w" sizes="(max-width:760px) 86vw, 544px" width="800" height="533" alt="벽을 열고 새 급수 배관으로 교체 중인 노후 건물 내부" loading="lazy" decoding="async">
         <div class="quote-body">
           <p class="q-result"><b>0건</b><span>공사 뒤 들어온 녹물 민원</span></p>
           <blockquote>“성능점검 지적사항을 한 번에 정리했습니다. 녹물 민원이 들어오던 층에서 더는 연락이 오지 않습니다.”</blockquote>
@@ -1497,7 +1514,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       </figure>
       <figure class="quote">
           <p class="q-head"><span class="q-no">후기 4</span><span class="q-ex">예시</span><span class="q-tag">건설사, 신축 기계설비 공사</span></p>
-        <!-- 사진: Steffen Lemmerzahl / Unsplash (unsplash.com/photos/8Q_5QjmBXus), Unsplash License --><img src="img/web/case-newbuild-ducts.jpg" srcset="img/web/case-newbuild-ducts-640.jpg 640w, img/web/case-newbuild-ducts.jpg 800w" sizes="(max-width:760px) 86vw, 544px" width="800" height="533" alt="신축 건물 콘크리트 벽을 따라 새로 설치된 덕트" loading="lazy" decoding="async">
+        <!-- 사진: Steffen Lemmerzahl / Unsplash (unsplash.com/photos/8Q_5QjmBXus), Unsplash License --><img src="img/web/case-newbuild-ducts.webp" srcset="img/web/case-newbuild-ducts-640.webp 640w, img/web/case-newbuild-ducts.webp 800w" sizes="(max-width:760px) 86vw, 544px" width="800" height="533" alt="신축 건물 콘크리트 벽을 따라 새로 설치된 덕트" loading="lazy" decoding="async">
         <div class="quote-body">
           <p class="q-result"><b>2주</b><span>설비 공정을 앞당긴 기간</span></p>
           <blockquote>“설비 공정이 일정보다 먼저 끝나 마감 공정이 밀리지 않았습니다. 준공 뒤 하자 접수도 거의 없었습니다.”</blockquote>
@@ -1529,8 +1546,9 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       </ul>
     </div>
 
-    <!-- TODO: data-endpoint에 실제 접수처(메일 발송·CRM·폼 서비스) 주소를 넣고, 아래 스크립트의 전송 부분을 연결하세요. 연결 전에는 아무것도 전송되지 않으며 화면에도 그렇게 안내합니다. -->
+    <!-- 접수 주소: apps-script/Code.gs를 배포한 웹 앱 주소를 data-endpoint에 넣으면 실제로 접수됩니다 (README "상담 접수 연결"). 비어 있는 동안에는 아무것도 전송되지 않으며 화면에도 그렇게 안내합니다. -->
     <form id="diag-form" data-endpoint="" novalidate>
+      <p class="hp-trap" aria-hidden="true"><label>홈페이지 주소 <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <p class="prefill-note" id="prefill-note" role="status" hidden><span id="prefill-text"></span><button type="button" id="prefill-x">안내 닫기</button></p>
       <div class="fields">
         <div class="field"><label for="f-co">회사명<span class="req" aria-hidden="true">*</span></label><input id="f-co" name="company" autocomplete="organization" required aria-describedby="e-co"><p class="err-msg" id="e-co" hidden>회사명을 입력해 주세요.</p></div>
@@ -1569,10 +1587,10 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
           </div>
         </fieldset>
       </div>
-      <!-- TODO: 보유 기간은 실제 개인정보 처리방침에 맞춰 바꿔 넣으세요 -->
+      <!-- 보유 기간은 privacy.html과 맞춰 둡니다 (상담 완료 후 1년). 바꾸면 두 곳을 함께 고치세요 -->
       <div class="consent">
         <!-- Lucian UX/UI Prompt #433 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#433 -->
-        <label class="ck u433-row"><input class="u433-in" type="checkbox" id="f-agree" name="agree" required aria-describedby="e-agree"><span class="u433-cb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></span>개인정보 수집·이용에 동의합니다 (필수)</label>
+        <label class="ck u433-row"><input class="u433-in" type="checkbox" id="f-agree" name="agree" value="yes" required aria-describedby="e-agree"><span class="u433-cb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg></span>개인정보 수집·이용에 동의합니다 (필수)</label>
         <p class="err-msg" id="e-agree" hidden>개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.</p>
         <details>
           <summary>수집 내용 자세히 보기</summary>
@@ -1581,6 +1599,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
             <dt>이용 목적</dt><dd>현장진단 일정 안내와 상담</dd>
             <dt>보유 기간</dt><dd>상담 완료 후 1년</dd>
           </dl>
+          <p><a href="privacy.html">개인정보 처리방침 전문 보기</a></p>
           <p>동의하지 않을 수 있으나, 동의하지 않으면 온라인 신청을 접수할 수 없습니다. 전화로는 바로 접수할 수 있습니다.</p>
         </details>
       </div>
@@ -1612,7 +1631,8 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     <address>
       대표 김온율 | 사업자등록번호 없음(가상 업체)<br>
       기계설비공사업 등록번호 제2025-가상-001호<br>
-      주소 경기도 성남시 분당구 | 전화 02-0123-4567
+      주소 경기도 성남시 분당구 | 전화 02-0123-4567<br>
+      <a href="privacy.html">개인정보 처리방침</a>
     </address>
     <p class="pf-note">이 사이트는 포트폴리오용 가상 업체입니다. 업체명, 대표자, 연락처, 등록번호, 후기, 숫자, 사진은 모두 실제가 아닙니다.</p>
     <details class="credits">
@@ -1705,7 +1725,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   const narrow = matchMedia('(max-width: 900px)');
   const AUTO = 5000;
   const LOOPS = 2;
-  let cur = 0, timer = null, inView = false, paused = false, loops = 0, userStop = false;
+  let lineSet = false, cur = 0, timer = null, inView = false, paused = false, loops = 0, userStop = false;
   const autoBtn = document.getElementById('auto-btn');
   const centerOf = i => {
     const li = stepLis[i];
@@ -1720,7 +1740,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     stepPhotos.forEach((im, k) => { im.classList.toggle('on', k === i); if (k === i) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); });
     stepCap.textContent = `${i + 1}단계 ${btn.querySelector('b').textContent}`;
   };
-  const stopAuto = () => { clearTimeout(timer); timer = null; setLine(centerOf(cur), 200); };
+  const stopAuto = () => { clearTimeout(timer); timer = null; if (inView) setLine(centerOf(cur), 200); };
   const runAuto = () => {
     clearTimeout(timer);
     if (loops >= LOOPS && autoBtn) autoBtn.hidden = true;
@@ -1763,9 +1783,10 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     band.addEventListener('pointerleave', () => { paused = false; runAuto(); });
     band.addEventListener('focusin', () => { paused = true; stopAuto(); });
     band.addEventListener('focusout', e => { if (!band.contains(e.relatedTarget)) { paused = false; runAuto(); } });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { inView = en.isIntersecting; inView ? runAuto() : stopAuto(); }), { threshold: 0.35 }).observe(band);
-    addEventListener('resize', () => setLine(centerOf(cur), 0));
-    setLine(centerOf(0), 0);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { inView = en.isIntersecting; if (inView && !lineSet) { lineSet = true; setLine(centerOf(cur), 0); requestAnimationFrame(() => requestAnimationFrame(runAuto)); } else inView ? runAuto() : stopAuto(); }), { threshold: 0.35 }).observe(band);
+    // 진행선 위치는 이 구간이 화면에 들어올 때 처음 잽니다 (첫 화면을 그리는 동안 레이아웃을 강제로 다시 계산하지 않도록)
+    addEventListener('resize', () => { if (lineSet) setLine(centerOf(cur), 0); });
+    if (!('IntersectionObserver' in window)) { lineSet = true; setLine(centerOf(0), 0); }
   }
 
   // ---- 스크롤 등장 (스크립트가 없으면 처음부터 보임) ----
@@ -1776,17 +1797,24 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   const rvGroups = document.querySelectorAll('.sec-head, .band-head, .closing-row, .tiles, .pair2, .stats, .quotes, .assure');
   if ('IntersectionObserver' in window) {
     const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    const below = el => el.getBoundingClientRect().top > innerHeight * 0.9;
-    rvs.forEach(el => { if (below(el)) { el.classList.add('rv'); ro.observe(el); } });
-    rvGroups.forEach(el => {
-      if (!below(el)) return;
+    // 첫 화면 아래에 있는 것만 숨겼다가 올라올 때 보여 줍니다. 위치는 관찰자가 첫 배치 뒤에 알려 주는 값으로 판단합니다 (첫 화면을 그리는 동안 레이아웃을 강제로 계산하지 않도록)
+    const prep = el => { el.classList.add('rv'); ro.observe(el); };
+    const prepGroup = el => {
       const kids = [...el.children];
       kids.forEach((k, i) => k.style.setProperty('--i', Math.min(i, 5)));
       el.classList.add('rvs'); ro.observe(el);
       // 다 나타나면 등장 애니메이션을 떼어 원래 호버·선택 효과만 남김
       const last = kids[Math.min(kids.length, 6) - 1];
       if (last) last.addEventListener('animationend', e => { if (e.animationName === 'rvin') el.classList.add('rv-done'); });
-    });
+    };
+    const first = new IntersectionObserver(es => es.forEach(en => {
+      first.unobserve(en.target);
+      // 아직 배치하지 않은 구간(content-visibility) 안의 요소는 위치가 0으로 나오므로 구간의 위치로 판단합니다
+      const box = en.boundingClientRect.height ? en.boundingClientRect : (en.target.closest('main > section') || en.target).getBoundingClientRect();
+      if (box.top > innerHeight * 0.9) (en.target.matches('.sec-head, .band-head, .closing-row, .tiles, .pair2, .stats, .quotes, .assure') ? prepGroup : prep)(en.target);
+    }));
+    rvs.forEach(el => first.observe(el));
+    rvGroups.forEach(el => first.observe(el));
   }
 
   // ---- 글자 연출: 형광펜, 밑줄, 타자 ----
@@ -1800,7 +1828,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   // .closing 밑줄은 #260 문장 채움이 끝날 때 켭니다 (아래 루시안 스크립트)
   onView(document.getElementById('cta-title'), 'ul-on', 0.9);
 
-  if (!still) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => document.querySelectorAll('.iso .tw').forEach(t => {
+  if (!still) (window.onyulFonts || Promise.resolve()).then(() => document.querySelectorAll('.iso .tw').forEach(t => {
     if (!t.offsetWidth) return;
     const full = t.textContent;
     t.style.minWidth = t.offsetWidth + 'px';
@@ -1837,7 +1865,8 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   // 헤더: 히어로 맨 위에서는 투명, 내려가면 흰 바탕 (240ms)
   const topBar = document.querySelector('.top');
   const paintTop = () => topBar.classList.toggle('on-hero', scrollY < 8);
-  paintTop(); addEventListener('scroll', paintTop, { passive: true });
+  // 처음엔 투명으로 시작하고(마크업), 위치 확인은 첫 프레임 뒤에 합니다
+  requestAnimationFrame(paintTop); addEventListener('scroll', paintTop, { passive: true });
   const links = [...nav.querySelectorAll('a')];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(en => {
@@ -1867,49 +1896,27 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       go.removeAttribute('aria-disabled');
     }
   };
-  // 카드를 고르는 즉시 신청서(시설 유형·현재 문제)에 반영합니다.
-  // 버튼을 누르지 않고 직접 스크롤하거나 상단 메뉴로 내려와도 고른 내용이 채워져 있습니다.
-  const issue = document.getElementById('f-issue');
-  const note = document.getElementById('prefill-note');
-  let autoIssue = '';            // 체크 카드가 자동으로 넣은 문구
-  const autoFac = new Set();     // 체크 카드가 자동으로 고른 시설 유형
-  document.querySelectorAll('input[name="facility"]').forEach(c => c.addEventListener('change', () => autoFac.delete(c.value)));
-  const sync = () => {
-    const on = boxes.filter(b => b.checked);
-    const types = new Set(on.map(b => b.dataset.type));
-    document.querySelectorAll('input[name="facility"]').forEach(c => {
-      if (types.has(c.value) && !c.checked) { c.checked = true; autoFac.add(c.value); }
-      else if (!types.has(c.value) && autoFac.has(c.value)) { c.checked = false; autoFac.delete(c.value); }
-    });
-    const picked = on.map(b => b.dataset.issue).join(', ');
-    const cur = issue.value;
-    if (autoIssue && cur.startsWith(autoIssue)) {
-      const rest = cur.slice(autoIssue.length).replace(/^,\s*/, '');
-      issue.value = [picked, rest].filter(Boolean).join(', ');
-      autoIssue = picked;
-    } else if (!cur.trim()) {
-      issue.value = picked; autoIssue = picked;
-    } else {
-      const add = on.map(b => b.dataset.issue).filter(t => !cur.includes(t));
-      if (add.length) issue.value = cur.trim() + ', ' + add.join(', ');
-    }
-    if (on.length) {
-      document.getElementById('prefill-text').textContent = `점검 체크에서 고른 ${on.length}개 항목을 담았습니다. 필요하면 고쳐 주세요.`;
-      note.hidden = false;
-    } else note.hidden = true;
-  };
-  boxes.forEach(b => b.addEventListener('change', () => { update(); sync(); }));
+  boxes.forEach(b => b.addEventListener('change', update));
   go.addEventListener('keydown', e => { if (e.key === 'Enter' && go.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
   go.addEventListener('click', e => {
-    if (!boxes.some(b => b.checked)) { e.preventDefault(); return; }
-    sync();
+    const on = boxes.filter(b => b.checked);
+    if (!on.length) { e.preventDefault(); return; }
+    [...new Set(on.map(b => b.dataset.type))].forEach(t => {
+      const c = document.querySelector(`input[name="facility"][value="${t}"]`);
+      if (c) c.checked = true;
+    });
+    const issue = document.getElementById('f-issue');
+    const picked = on.map(b => b.dataset.issue).join(', ');
+    if (!issue.value.trim()) issue.value = picked;
+    else if (!issue.value.includes(picked)) issue.value = issue.value.trim() + ', ' + picked;
+    const note = document.getElementById('prefill-note');
+    document.getElementById('prefill-text').textContent = `점검 체크에서 고른 ${on.length}개 항목을 담았습니다. 필요하면 고쳐 주세요.`;
+    note.hidden = false;
     const fld = issue.closest('.field');
     fld.classList.add('flash');
     setTimeout(() => fld.classList.remove('flash'), 1600);
     setTimeout(() => document.getElementById('f-co').focus({preventScroll:true}), 500);
   });
-  // 뒤로 가기 등으로 체크 상태가 복원된 경우에도 맞춰 둡니다
-  if (boxes.some(b => b.checked)) { update(); sync(); }
   document.getElementById('prefill-x').addEventListener('click', () => { document.getElementById('prefill-note').hidden = true; document.getElementById('f-co').focus(); });
 
   // ---- 시공 분야 탭 ----
@@ -1948,7 +1955,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   const heroSec = document.querySelector('.hero');
   if (totop && heroSec && 'IntersectionObserver' in window) {
     const phone = matchMedia('(max-width: 760px)');
-    let pastHero = false, lastY = scrollY, up = false;
+    let pastHero = false, lastY = 0, up = false;
     const paint = () => { const on = pastHero && (!phone.matches || up); totop.classList.toggle('show', on); document.documentElement.classList.toggle('totop-on', on); };
     new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; paint(); }).observe(heroSec);
     addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) > 8) { up = y < lastY; lastY = y; paint(); } }, { passive: true });
@@ -1981,16 +1988,13 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
   ];
   const runCheck = ([id, eid, fn]) => {
     const el = document.getElementById(id), em = document.getElementById(eid), m = fn(el);
-    const box = el.closest('.field') || el.closest('.consent');
-    if (m) { el.setAttribute('aria-invalid', 'true'); em.textContent = m; em.hidden = false; if (box) box.classList.add('is-err'); }
-    else { el.removeAttribute('aria-invalid'); em.hidden = true; if (box) box.classList.remove('is-err'); }
+    if (m) { el.setAttribute('aria-invalid', 'true'); em.textContent = m; em.hidden = false; }
+    else { el.removeAttribute('aria-invalid'); em.hidden = true; }
     return m ? el : null;
   };
   checks.forEach(c => {
     const el = document.getElementById(c[0]);
     el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => { if (el.hasAttribute('aria-invalid')) runCheck(c); });
-    // 고치는 즉시 빨간 표시가 풀리도록, 입력 중에도 다시 확인합니다
-    if (el.type !== 'checkbox') el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid') && !c[2](el)) runCheck(c); });
   });
   let dirty = false;
   form.addEventListener('input', e => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea')) dirty = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(f => f.value.trim()); });
@@ -2001,17 +2005,34 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     const bad = checks.map(runCheck).filter(Boolean);
     if (bad.length) {
       out.className = 'form-msg err';
-      const names = bad.map(el => { const l = el.id === 'f-agree' ? '개인정보 동의' : (document.querySelector(`label[for="${el.id}"]`) || {}).firstChild?.textContent; return (l || '').trim(); }).filter(Boolean);
-      out.textContent = `${names.join(', ')} 항목을 확인해 주세요. 빨간색으로 표시한 칸입니다.`;
-      const rmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      bad[0].scrollIntoView({ block: 'center', behavior: rmo ? 'instant' : 'smooth' });
-      bad[0].focus({ preventScroll: true });
-      if (!rmo) bad.forEach(el => { const b = el.closest('.field') || el.closest('.consent'); if (b) { b.classList.remove('err-shake'); void b.offsetWidth; b.classList.add('err-shake'); } });
+      out.textContent = `확인이 필요한 항목이 ${bad.length}개 있습니다. 표시된 칸을 고쳐 주세요.`;
+      bad[0].focus();
       return;
     }
+    const ep = form.dataset.endpoint;
     // 접수처가 연결되기 전에는 전송하지 않습니다 (data-endpoint가 비어 있음)
-    const done = () => { out.className = 'form-msg note'; out.textContent = '포트폴리오용 가상 업체라 신청 내용은 전송되지 않습니다. 입력부터 확인까지의 흐름만 보여 드립니다.'; };
-    if (window.onyulFx) window.onyulFx.submit(done); else done();
+    if (!ep) {
+      const done = () => { out.className = 'form-msg note'; out.textContent = '포트폴리오용 가상 업체라 신청 내용은 전송되지 않습니다. 입력부터 확인까지의 흐름만 보여 드립니다.'; };
+      if (window.onyulFx) window.onyulFx.submit(done); else done();
+      return;
+    }
+    // a plain form post (no preflight), so a Google Apps Script web app and most form services both take it
+    const body = new URLSearchParams(new FormData(form)); body.set('page', location.href);
+    const send = () => fetch(ep, { method: 'POST', body, headers: { Accept: 'application/json' } })
+      .then(r => (r.ok ? r.json().catch(() => ({ ok: true })) : { ok: false }))
+      .then(r => r.ok !== false, () => false);
+    const done = (ok) => {
+      if (ok) {
+        out.className = 'form-msg note';
+        out.textContent = '신청을 받았습니다. 영업일 하루 안에 담당 엔지니어가 연락드립니다.';
+        form.reset(); dirty = false;
+      } else {
+        out.className = 'form-msg err';
+        out.textContent = '전송되지 않았습니다. 잠시 뒤 다시 눌러 주시거나 02-0123-4567로 전화 주세요.';
+      }
+    };
+    out.className = 'form-msg'; out.textContent = '보내는 중입니다.';
+    if (window.onyulFx) window.onyulFx.submit(done, send); else send().then(done);
   });
 })();
 </script>
@@ -2035,7 +2056,7 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     };
     place();
     addEventListener('resize', place);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    if (window.onyulFonts) window.onyulFonts.then(place);
     requestAnimationFrame(function () {
       h.classList.add('is-in');
       setTimeout(function () { h.classList.add('is-drawn'); }, rm ? 0 : 950);
@@ -2191,24 +2212,28 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
     };
     window.onyulFx = {
       busy: function () { return sb.dataset.s !== 'idle'; },
-      submit: function (done) {
+      submit: function (done, task) {
         var full = sb.offsetWidth;
         sb.classList.remove('is-down', 'is-grow');
         sb.style.setProperty('--w', full + 'px');
         void sb.offsetWidth;
         setS('busy');
         sb.style.setProperty('--w', '48px');
-        setTimeout(function () {
+        var grow = function () {
+          sb.classList.add('is-grow');
+          setS('idle');
+          sb.style.setProperty('--w', sb.parentNode.offsetWidth + 'px');
+          setTimeout(function () { sb.classList.remove('is-grow'); sb.style.removeProperty('--w'); }, rm ? 0 : 700);
+        };
+        var finish = function (ok) {
+          if (ok === false) { grow(); done(false); return; }
           setS('ok');
-          done();
-          if (rg) make('신청 내용을 확인했습니다');
-          setTimeout(function () {
-            sb.classList.add('is-grow');
-            setS('idle');
-            sb.style.setProperty('--w', sb.parentNode.offsetWidth + 'px');
-            setTimeout(function () { sb.classList.remove('is-grow'); sb.style.removeProperty('--w'); }, rm ? 0 : 700);
-          }, rm ? 600 : 1000);
-        }, rm ? 400 : 1350);
+          done(true);
+          if (rg) make(task ? '신청을 받았습니다' : '신청 내용을 확인했습니다');
+          setTimeout(grow, rm ? 600 : 1000);
+        };
+        var wait = new Promise(function (r) { setTimeout(r, rm ? 400 : 1350); });
+        Promise.all([task ? task() : true, wait]).then(function (v) { finish(v[0]); });
       }
     };
   }
@@ -2226,30 +2251,6 @@ html:not(.js) .u438-sp,html:not(.js) .u438-ck,html:not(.js) .u438-ring{display:n
       setTimeout(function () { top.classList.remove('is-fly'); }, 700);
     });
   }
-})();
-</script>
-<script>
-/* 아래쪽 사진 미리 받기: 첫 화면이 다 뜬 뒤 쉬는 틈에 나머지 사진을 순서대로 받아 둡니다.
-   빠르게 내려도 사진이 뒤늦게 뜨지 않도록 하되, 첫 화면 로딩은 방해하지 않습니다. */
-(function () {
-  var c = navigator.connection;
-  if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
-  var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
-  var warm = function () {
-    var imgs = [].slice.call(document.querySelectorAll('img[loading="lazy"]'));
-    var next = function () {
-      var img = imgs.shift();
-      if (!img) return;
-      img.loading = 'eager';
-      if (img.complete) { next(); return; }
-      var go = function () { idle(next); };
-      img.addEventListener('load', go, { once: true });
-      img.addEventListener('error', go, { once: true });
-    };
-    for (var i = 0; i < 3; i++) next();
-  };
-  var start = function () { setTimeout(function () { idle(warm); }, 600); };
-  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 })();
 </script>
 </body>
